@@ -1,0 +1,53 @@
+:root { --gold: #e2b866; --gold-d: #a8823e; --ink: #1a0c0a; --panel: rgba(28, 10, 8, .86); --line: rgba(226, 184, 102, .35); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: #f3e6d0; font: 14px/1.4 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; overflow: hidden; }
+/* 布局同 Mac 版:左边一栏占 36% 宽(实拍预览 + 面板),3D 画在右边;收起面板时 3D 占满 */
+#stage { position: fixed; top: 0; bottom: 0; right: 0; left: 36vw; }
+body.panel-hidden #stage { left: 0; }
+/* 核心是 three.js 右手坐标;Unity 版把 X 取反、同时换成左手坐标系,两者抵消,所以直接画出来就和 Mac 版画面一致 */
+#view { width: 100%; height: 100%; display: block; filter: saturate(1.18); }   /* 同 Mac 版后期:饱和度 +18 */
+#stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,.32) 100%); }   /* 暗角 0.18 */
+
+#side { position: fixed; left: 0; top: 0; bottom: 0; width: 36vw; display: flex; flex-direction: column; gap: 10px; z-index: 2; padding: 10px; background: #140806; border-right: 1px solid var(--line); overflow-y: auto; }
+body.panel-hidden #side { display: none; }
+#preview { position: relative; width: 100%; flex: none; background: #000; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+#preview video, #preview canvas { display: block; width: 100%; height: auto; }
+#preview canvas { position: absolute; left: 0; top: 0; height: 100%; pointer-events: none; }
+#preview.mirror video, #preview.mirror canvas { transform: scaleX(-1); }
+#previewNote { position: absolute; left: 6px; bottom: 4px; font-size: 11px; color: #fff; text-shadow: 0 0 3px #000; }
+
+#panel { background: rgba(40, 14, 10, .6); border: 1px solid var(--line); border-radius: 6px; padding: 10px; backdrop-filter: blur(6px); }
+#panel .title { color: var(--gold); font-size: 16px; font-weight: 600; letter-spacing: 1px; margin-bottom: 4px; }
+#panel .tag { font-size: 11px; color: #000; background: var(--gold); border-radius: 3px; padding: 0 4px; margin-left: 4px; vertical-align: 2px; }
+#panel .stat { font-size: 12px; color: #d9c4a0; min-height: 34px; white-space: pre-line; }
+#panel .group { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
+#panel .label { font-size: 12px; color: var(--gold); margin-bottom: 4px; }
+#panel .row { display: flex; gap: 6px; margin-bottom: 6px; }
+#panel button, #panel .file, #panel select { flex: 1; min-width: 0; height: 28px; border: 1px solid var(--gold-d); border-radius: 4px; background: rgba(60, 22, 16, .9); color: #f3e6d0; font-size: 13px; cursor: pointer; }
+#panel button:hover, #panel .file:hover { border-color: var(--gold); }
+#panel button.on, #panel button.active { background: var(--gold); color: #2a1206; border-color: var(--gold); }
+#panel .file { display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+#panel .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#panel select { padding: 0 4px; }
+#panel .hint { font-size: 12px; color: #e9b; min-height: 16px; margin-top: 4px; white-space: pre-line; }
+#show { position: fixed; left: 12px; top: 12px; z-index: 2; display: none; height: 28px; border: 1px solid var(--gold-d); border-radius: 4px; background: rgba(60, 22, 16, .9); color: #f3e6d0; cursor: pointer; }
+
+#loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(#3a0e0a, #120403); z-index: 9; }
+#loading.done { display: none; }
+#loading .box { width: 360px; text-align: center; }
+#loading .big { color: var(--gold); font-size: 22px; letter-spacing: 3px; margin-bottom: 14px; }
+#loading .bar { height: 6px; background: rgba(255, 255, 255, .12); border-radius: 3px; overflow: hidden; margin-top: 10px; }
+#loading .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+#loadText { white-space: pre-line; }
+
+/* Keep the embedded workbench usable on narrow screens. */
+@media(max-width:620px){
+ #stage{left:0;right:0;top:0;bottom:54%}
+ #side{width:100%;top:46%;bottom:0;border-right:0;border-top:1px solid var(--line)}
+ body.panel-hidden #stage{bottom:0}
+ #panel{order:-1}
+ #panel button,#panel .file,#panel select,#show{min-height:41px}
+ #panel .row{flex-wrap:wrap}
+ #panel .row>*{flex-basis:27%}
+ #loading .box{width:min(360px,calc(100% - 32px))}
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>福鼓龙韵 · 舞龙动捕（网页版）</title>
+<link rel="stylesheet" href="./app.css">
+<link rel="icon" href="data:,">
+<!-- 计算核心和 Mac 版是同一份 JavaScript;Node 专有的模块(文件、网络、子进程)在浏览器里换成 shims/ 下的替身 -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/addons/",
+    "@dimforge/rapier3d-compat": "./vendor/rapier/rapier.mjs",
+    "node:fs": "./shims/fs.mjs",
+    "node:path": "./shims/path.mjs",
+    "node:url": "./shims/url.mjs",
+    "node:net": "./shims/net.mjs",
+    "node:crypto": "./shims/crypto.mjs",
+    "node:child_process": "./shims/child_process.mjs",
+    "node:perf_hooks": "./shims/perf_hooks.mjs"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="stage"><canvas id="view"></canvas></div>
+
+  <div id="side">
+    <div id="preview">
+      <video id="src" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="previewNote"></div>
+    </div>
+    <div id="panel">
+      <div class="title">龙韵 · 动捕 <span class="tag">网页版</span></div>
+      <div class="stat" id="stat">加载中…</div>
+      <div class="group">
+        <div class="label">输入</div>
+        <div class="row">
+          <button data-src="camera">摄像头</button>
+          <button data-src="demo">演示视频</button>
+          <button data-src="client">客户视频</button>
+        </div>
+        <div class="row">
+          <label class="file">选择视频文件<input type="file" id="file" accept="video/*"></label>
+          <select id="cams" title="摄像头"></select>
+        </div>
+      </div>
+      <div class="group">
+        <div class="label">控制</div>
+        <div class="row">
+          <button id="pause">暂停</button>
+          <button id="reset">复位</button>
+          <button id="mirror" class="toggle">镜像</button>
+        </div>
+        <div class="row">
+          <button id="calib" title="站正、双臂平举成 T 字后点">一键校准</button>
+          <button id="idle" class="toggle on" title="没人时播放待机动作">待机动画</button>
+          <button id="dragonCap" class="toggle on" title="识别真龙,让 3D 龙跟着真龙甩">龙动捕</button>
+        </div>
+      </div>
+      <div class="group">
+        <div class="row">
+          <button id="view-reset">视角复位</button>
+          <button id="full">全屏</button>
+          <button id="hide">收起</button>
+        </div>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </div>
+  <button id="show">展开面板</button>
+
+  <div id="loading">
+    <div class="box">
+      <div class="big">福鼓龙韵 · 舞龙动捕</div>
+      <div id="loadText">正在加载…</div>
+      <div class="bar"><i id="loadBar"></i></div>
+    </div>
+  </div>
+
+  <script type="module" src="./boot.mjs"></script>
+</body>
+</html>
